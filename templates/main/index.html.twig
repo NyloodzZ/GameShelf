@@ -1,7 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil{% endblock %}
+{% block title %}Accueil – GameShelf{% endblock %}
 
 {% block body %}
-    <h1>Accueil</h1>
+    <div class="text-center py-5">
+        <h1>GameShelf</h1>
+        <p class="lead">
+            La boutique de jeux vidéo d’occasion : retrouvez nos titres, plateforme par plateforme.
+        </p>
+        <a class="btn btn-primary btn-lg" href="{{ path('app_jeu_index') }}">Voir le catalogue</a>
+    </div>
 {% endblock %}

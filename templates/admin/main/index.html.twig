@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration – GameShelf{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Administration</h1>
+
+    <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between">
+            <a href="{{ path('app_admin_editeur_index') }}">Liste des éditeurs</a>
+            <a href="{{ path('app_admin_editeur_new') }}">Ajouter un éditeur</a>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+            <a href="{{ path('app_admin_studio_index') }}">Liste des studios</a>
+            <a href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
+        </li>
+    </ul>
+{% endblock %}

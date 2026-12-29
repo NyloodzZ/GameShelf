@@ -7,8 +7,11 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: StudioRepository::class)]
+#[UniqueEntity('nom', message: 'Un studio porte déjà ce nom.')]
 class Studio
 {
     #[ORM\Id]
@@ -17,12 +20,15 @@ class Studio
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
     private ?string $nom = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[Assert\NotNull(message: 'La date de fondation est obligatoire.')]
     private ?\DateTimeImmutable $dateFondation = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    #[Assert\GreaterThan(propertyPath: 'dateFondation', message: 'La fermeture doit être postérieure à la fondation.')]
     private ?\DateTimeImmutable $dateFermeture = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -49,7 +55,7 @@ class Studio
         return $this->nom;
     }
 
-    public function setNom(string $nom): static
+    public function setNom(?string $nom): static
     {
         $this->nom = $nom;
 
@@ -61,7 +67,7 @@ class Studio
         return $this->dateFondation;
     }
 
-    public function setDateFondation(\DateTimeImmutable $dateFondation): static
+    public function setDateFondation(?\DateTimeImmutable $dateFondation): static
     {
         $this->dateFondation = $dateFondation;
 

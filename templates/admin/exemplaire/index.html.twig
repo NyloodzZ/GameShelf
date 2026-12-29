@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Exemplaires – GameShelf{% endblock %}
+
+{% block body %}
+    <h1>Exemplaires</h1>
+    <a class="btn btn-primary mb-3" href="{{ path('app_admin_exemplaire_new') }}">Ajouter un exemplaire</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Jeu</th><th>État</th><th>Statut</th><th>Prix</th><th>Entrée</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for exemplaire in exemplaires %}
+                <tr>
+                    <td>{{ exemplaire.jeu.titre }}</td>
+                    <td>{{ exemplaire.etat.label }}</td>
+                    <td>{{ exemplaire.statut.label }}</td>
+                    <td>{{ exemplaire.prix|number_format(2, ',', ' ') }} €</td>
+                    <td>{{ exemplaire.dateEntree|date('d/m/Y') }}</td>
+                    <td><a href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">Aucun exemplaire.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% set titre = (app.current_route == 'app_admin_jeu_new' ? 'Ajout' : 'Modification') ~ ' d’un jeu' %}
+
+{% block title %}{{ titre }} – GameShelf{% endblock %}
+
+{% block body %}
+    <h1>{{ titre }}</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary">Enregistrer</button>
+        <a class="btn btn-link" href="{{ path('app_admin_jeu_index') }}">Retour à la liste</a>
+    {{ form_end(form) }}
+{% endblock %}

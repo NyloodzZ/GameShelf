@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Jeux – GameShelf{% endblock %}
+
+{% block body %}
+    <h1>Jeux</h1>
+    <a class="btn btn-primary mb-3" href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Titre</th><th>Plateforme</th><th>Éditeur</th><th>Sortie</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for jeu in jeux %}
+                <tr>
+                    <td>{{ jeu.titre }}</td>
+                    <td>{{ jeu.plateforme }}</td>
+                    <td>{{ jeu.editeur.nom }}</td>
+                    <td>{{ jeu.dateSortie|date('d/m/Y') }}</td>
+                    <td><a href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5">Aucun jeu.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ jeu ? jeu.titre : 'Jeu introuvable' }} – GameShelf{% endblock %}
+
+{% block body %}
+    {% if not jeu %}
+        <h1>Jeu introuvable</h1>
+    {% else %}
+        <h1>{{ jeu.titre }}</h1>
+        <img class="img-thumbnail mb-3" src="{{ jeu.jaquette }}" alt="Jaquette de {{ jeu.titre }}" width="200">
+
+        <dl class="row">
+            <dt class="col-sm-3">Plateforme</dt>
+            <dd class="col-sm-9">{{ jeu.plateforme }}</dd>
+            <dt class="col-sm-3">Code EAN</dt>
+            <dd class="col-sm-9">{{ jeu.ean }}</dd>
+            <dt class="col-sm-3">Date de sortie</dt>
+            <dd class="col-sm-9">{{ jeu.dateSortie|date('d/m/Y') }}</dd>
+            <dt class="col-sm-3">Durée de vie</dt>
+            <dd class="col-sm-9">{{ jeu.dureeVie ? jeu.dureeVie ~ ' heures' : '—' }}</dd>
+            <dt class="col-sm-3">Résumé</dt>
+            <dd class="col-sm-9">{{ jeu.resume|nl2br }}</dd>
+            <dt class="col-sm-3">Éditeur</dt>
+            <dd class="col-sm-9">
+                <a href="{{ path('app_admin_editeur_show', {id: jeu.editeur.id}) }}">{{ jeu.editeur.nom }}</a>
+            </dd>
+            <dt class="col-sm-3">Studios</dt>
+            <dd class="col-sm-9">
+                {% for studio in jeu.studios %}
+                    <a class="d-block" href="{{ path('app_admin_studio_show', {id: studio.id}) }}">{{ studio.nom }}</a>
+                {% else %}
+                    Aucun studio
+                {% endfor %}
+            </dd>
+        </dl>
+
+        <h2 class="h4">Exemplaires ({{ jeu.exemplaires|length }})</h2>
+        <ul class="list-group mb-3">
+            {% for exemplaire in jeu.exemplaires %}
+                <li class="list-group-item">
+                    <a href="{{ path('app_admin_exemplaire_show', {id: exemplaire.id}) }}">
+                        {{ exemplaire.etat.label }} – {{ exemplaire.prix|number_format(2, ',', ' ') }} € – {{ exemplaire.statut.label }}
+                    </a>
+                </li>
+            {% else %}
+                <li class="list-group-item">Aucun exemplaire</li>
+            {% endfor %}
+        </ul>
+
+        <a class="btn btn-primary" href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>
+    {% endif %}
+    <a class="btn btn-link" href="{{ path('app_admin_jeu_index') }}">Retour à la liste</a>
+{% endblock %}

@@ -22,6 +22,14 @@ final class JeuController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}', name: 'app_admin_jeu_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(?Jeu $jeu): Response
+    {
+        return $this->render('admin/jeu/show.html.twig', [
+            'jeu' => $jeu,
+        ]);
+    }
+
     #[Route('/new', name: 'app_admin_jeu_new', methods: ['GET', 'POST'])]
     #[Route('/{id}/edit', name: 'app_admin_jeu_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function form(?Jeu $jeu, Request $request, EntityManagerInterface $entityManager): Response

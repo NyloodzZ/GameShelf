@@ -13,7 +13,7 @@
         <tbody>
             {% for jeu in jeux %}
                 <tr>
-                    <td>{{ jeu.titre }}</td>
+                    <td><a href="{{ path('app_admin_jeu_show', {id: jeu.id}) }}">{{ jeu.titre }}</a></td>
                     <td>{{ jeu.plateforme }}</td>
                     <td>{{ jeu.editeur.nom }}</td>
                     <td>{{ jeu.dateSortie|date('d/m/Y') }}</td>

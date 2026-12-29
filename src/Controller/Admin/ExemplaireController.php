@@ -22,6 +22,14 @@ final class ExemplaireController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}', name: 'app_admin_exemplaire_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(?Exemplaire $exemplaire): Response
+    {
+        return $this->render('admin/exemplaire/show.html.twig', [
+            'exemplaire' => $exemplaire,
+        ]);
+    }
+
     #[Route('/new', name: 'app_admin_exemplaire_new', methods: ['GET', 'POST'])]
     #[Route('/{id}/edit', name: 'app_admin_exemplaire_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function form(?Exemplaire $exemplaire, Request $request, EntityManagerInterface $entityManager): Response

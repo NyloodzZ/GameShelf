@@ -22,6 +22,14 @@ final class EditeurController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}', name: 'app_admin_editeur_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(?Editeur $editeur): Response
+    {
+        return $this->render('admin/editeur/show.html.twig', [
+            'editeur' => $editeur,
+        ]);
+    }
+
     #[Route('/new', name: 'app_admin_editeur_new', methods: ['GET', 'POST'])]
     #[Route('/{id}/edit', name: 'app_admin_editeur_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function form(?Editeur $editeur, Request $request, EntityManagerInterface $entityManager): Response

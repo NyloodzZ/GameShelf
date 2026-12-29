@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ studio ? studio.nom : 'Studio introuvable' }} – GameShelf{% endblock %}
+
+{% block body %}
+    {% if not studio %}
+        <h1>Studio introuvable</h1>
+    {% else %}
+        <h1>{{ studio.nom }}</h1>
+
+        <dl class="row">
+            <dt class="col-sm-3">Fondation</dt>
+            <dd class="col-sm-9">{{ studio.dateFondation|date('d/m/Y') }}</dd>
+            <dt class="col-sm-3">Fermeture</dt>
+            <dd class="col-sm-9">{{ studio.dateFermeture ? studio.dateFermeture|date('d/m/Y') : '—' }}</dd>
+            <dt class="col-sm-3">Pays</dt>
+            <dd class="col-sm-9">{{ studio.pays ?? '—' }}</dd>
+        </dl>
+
+        <h2 class="h4">Jeux</h2>
+        <ul class="list-group mb-3">
+            {% for jeu in studio.jeux %}
+                <li class="list-group-item">
+                    <a href="{{ path('app_admin_jeu_show', {id: jeu.id}) }}">{{ jeu.titre }}</a>
+                </li>
+            {% else %}
+                <li class="list-group-item">Aucun jeu</li>
+            {% endfor %}
+        </ul>
+
+        <a class="btn btn-primary" href="{{ path('app_admin_studio_edit', {id: studio.id}) }}">Modifier</a>
+    {% endif %}
+    <a class="btn btn-link" href="{{ path('app_admin_studio_index') }}">Retour à la liste</a>
+{% endblock %}

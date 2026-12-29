@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ exemplaire ? 'Exemplaire de ' ~ exemplaire.jeu.titre : 'Exemplaire introuvable' }} – GameShelf{% endblock %}
+
+{% block body %}
+    {% if not exemplaire %}
+        <h1>Exemplaire introuvable</h1>
+    {% else %}
+        <h1>Exemplaire de {{ exemplaire.jeu.titre }}</h1>
+
+        <dl class="row">
+            <dt class="col-sm-3">Jeu</dt>
+            <dd class="col-sm-9">
+                <a href="{{ path('app_admin_jeu_show', {id: exemplaire.jeu.id}) }}">{{ exemplaire.jeu.titre }}</a>
+            </dd>
+            <dt class="col-sm-3">État</dt>
+            <dd class="col-sm-9">{{ exemplaire.etat.label }}</dd>
+            <dt class="col-sm-3">Statut</dt>
+            <dd class="col-sm-9">{{ exemplaire.statut.label }}</dd>
+            <dt class="col-sm-3">Prix</dt>
+            <dd class="col-sm-9">{{ exemplaire.prix|number_format(2, ',', ' ') }} €</dd>
+            <dt class="col-sm-3">Entrée en stock</dt>
+            <dd class="col-sm-9">{{ exemplaire.dateEntree|date('d/m/Y') }}</dd>
+            <dt class="col-sm-3">Remarque</dt>
+            <dd class="col-sm-9">{{ exemplaire.remarque ? exemplaire.remarque|nl2br : '—' }}</dd>
+        </dl>
+
+        <a class="btn btn-primary" href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a>
+    {% endif %}
+    <a class="btn btn-link" href="{{ path('app_admin_exemplaire_index') }}">Retour à la liste</a>
+{% endblock %}

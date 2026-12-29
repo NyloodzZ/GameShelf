@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ editeur ? editeur.nom : 'Éditeur introuvable' }} – GameShelf{% endblock %}
+
+{% block body %}
+    {% if not editeur %}
+        <h1>Éditeur introuvable</h1>
+    {% else %}
+        <h1>{{ editeur.nom }}</h1>
+
+        <h2 class="h4">Jeux</h2>
+        <ul class="list-group mb-3">
+            {% for jeu in editeur.jeux %}
+                <li class="list-group-item">
+                    <a href="{{ path('app_admin_jeu_show', {id: jeu.id}) }}">{{ jeu.titre }}</a>
+                </li>
+            {% else %}
+                <li class="list-group-item">Aucun jeu</li>
+            {% endfor %}
+        </ul>
+
+        <a class="btn btn-primary" href="{{ path('app_admin_editeur_edit', {id: editeur.id}) }}">Modifier</a>
+    {% endif %}
+    <a class="btn btn-link" href="{{ path('app_admin_editeur_index') }}">Retour à la liste</a>
+{% endblock %}

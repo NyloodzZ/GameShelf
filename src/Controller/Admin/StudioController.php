@@ -22,6 +22,14 @@ final class StudioController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}', name: 'app_admin_studio_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(?Studio $studio): Response
+    {
+        return $this->render('admin/studio/show.html.twig', [
+            'studio' => $studio,
+        ]);
+    }
+
     #[Route('/new', name: 'app_admin_studio_new', methods: ['GET', 'POST'])]
     #[Route('/{id}/edit', name: 'app_admin_studio_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function form(?Studio $studio, Request $request, EntityManagerInterface $entityManager): Response

@@ -13,7 +13,7 @@
         <tbody>
             {% for exemplaire in exemplaires %}
                 <tr>
-                    <td>{{ exemplaire.jeu.titre }}</td>
+                    <td><a href="{{ path('app_admin_exemplaire_show', {id: exemplaire.id}) }}">{{ exemplaire.jeu.titre }}</a></td>
                     <td>{{ exemplaire.etat.label }}</td>
                     <td>{{ exemplaire.statut.label }}</td>
                     <td>{{ exemplaire.prix|number_format(2, ',', ' ') }} €</td>

@@ -4,6 +4,8 @@ namespace App\Repository;
 
 use App\Entity\Studio;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -16,28 +18,22 @@ class StudioRepository extends ServiceEntityRepository
         parent::__construct($registry, Studio::class);
     }
 
-//    /**
-//     * @return Studio[] Returns an array of Studio objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('s')
-//            ->andWhere('s.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('s.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    // Sans aucune date, la requête renvoie tous les studios
+    public function findByDateFondation(?\DateTimeImmutable $debut, ?\DateTimeImmutable $fin): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('s')
+            ->orderBy('s.nom', 'ASC');
 
-//    public function findOneBySomeField($value): ?Studio
-//    {
-//        return $this->createQueryBuilder('s')
-//            ->andWhere('s.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        if ($debut !== null) {
+            $qb->andWhere('s.dateFondation >= :start')
+                ->setParameter('start', $debut, Types::DATE_IMMUTABLE);
+        }
+
+        if ($fin !== null) {
+            $qb->andWhere('s.dateFondation <= :end')
+                ->setParameter('end', $fin, Types::DATE_IMMUTABLE);
+        }
+
+        return $qb;
+    }
 }

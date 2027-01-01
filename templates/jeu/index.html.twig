@@ -4,5 +4,26 @@
 
 {% block body %}
     <h1>Catalogue des jeux</h1>
-    <p>Les jeux de la boutique seront bientôt affichés ici.</p>
+
+    <div class="row row-cols-2 row-cols-md-4 g-3 mb-3">
+        {% for jeu in jeux %}
+            <div class="col">
+                <div class="card h-100">
+                    <img class="card-img-top" src="{{ jeu.jaquette }}" alt="Jaquette de {{ jeu.titre }}">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">
+                            <a href="{{ path('app_jeu_show', {id: jeu.id}) }}">{{ jeu.titre }}</a>
+                        </h2>
+                        <p class="card-text">{{ jeu.plateforme }}</p>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p>Aucun jeu dans le catalogue.</p>
+        {% endfor %}
+    </div>
+
+    {% if jeux.haveToPaginate %}
+        {{ pagerfanta(jeux) }}
+    {% endif %}
 {% endblock %}

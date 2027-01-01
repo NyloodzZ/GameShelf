@@ -24,4 +24,8 @@
             {% endfor %}
         </tbody>
     </table>
+
+    {% if jeux.haveToPaginate %}
+        {{ pagerfanta(jeux) }}
+    {% endif %}
 {% endblock %}

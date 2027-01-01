@@ -1,8 +1,42 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Fiche du jeu n° {{ id }} – GameShelf{% endblock %}
+{% block title %}{{ jeu ? jeu.titre : 'Jeu introuvable' }} – GameShelf{% endblock %}
 
 {% block body %}
-    <h1>Fiche du jeu n° {{ id }}</h1>
+    {% if not jeu %}
+        <h1>Jeu introuvable</h1>
+    {% else %}
+        <h1>{{ jeu.titre }}</h1>
+        <img class="img-thumbnail mb-3" src="{{ jeu.jaquette }}" alt="Jaquette de {{ jeu.titre }}" width="200">
+
+        <dl class="row">
+            <dt class="col-sm-3">Plateforme</dt>
+            <dd class="col-sm-9">{{ jeu.plateforme }}</dd>
+            <dt class="col-sm-3">Code EAN</dt>
+            <dd class="col-sm-9">{{ jeu.ean }}</dd>
+            <dt class="col-sm-3">Date de sortie</dt>
+            <dd class="col-sm-9">{{ jeu.dateSortie|date('d/m/Y') }}</dd>
+            <dt class="col-sm-3">Durée de vie</dt>
+            <dd class="col-sm-9">{{ jeu.dureeVie ? jeu.dureeVie ~ ' heures' : '—' }}</dd>
+            <dt class="col-sm-3">Résumé</dt>
+            <dd class="col-sm-9">{{ jeu.resume|nl2br }}</dd>
+            <dt class="col-sm-3">Éditeur</dt>
+            <dd class="col-sm-9">{{ jeu.editeur.nom }}</dd>
+            <dt class="col-sm-3">Studios</dt>
+            <dd class="col-sm-9">{{ jeu.studios|map(studio => studio.nom)|join(', ') ?: 'Aucun studio' }}</dd>
+        </dl>
+
+        <h2 class="h4">Exemplaires en vente</h2>
+        <ul class="list-group mb-3">
+            {% for exemplaire in exemplaires %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ exemplaire.etat.label }}</span>
+                    <strong>{{ exemplaire.prix|number_format(2, ',', ' ') }} €</strong>
+                </li>
+            {% else %}
+                <li class="list-group-item">Aucun exemplaire en vente</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
     <a class="btn btn-secondary" href="{{ path('app_jeu_index') }}">Retour au catalogue</a>
 {% endblock %}

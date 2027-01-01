@@ -6,6 +6,21 @@
     <h1>Studios</h1>
     <a class="btn btn-primary mb-3" href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
 
+    <form class="row g-2 align-items-end mb-3" method="get" action="{{ path('app_admin_studio_index') }}">
+        <div class="col-auto">
+            <label class="form-label" for="start">Fondé à partir du</label>
+            <input class="form-control" type="date" id="start" name="start" value="{{ start }}">
+        </div>
+        <div class="col-auto">
+            <label class="form-label" for="end">Fondé jusqu’au</label>
+            <input class="form-control" type="date" id="end" name="end" value="{{ end }}">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-secondary">Filtrer</button>
+            <a class="btn btn-link" href="{{ path('app_admin_studio_index') }}">Effacer</a>
+        </div>
+    </form>
+
     <table class="table table-striped">
         <thead>
             <tr><th>Nom</th><th>Fondation</th><th>Fermeture</th><th>Pays</th><th></th></tr>
@@ -25,4 +40,8 @@
             {% endfor %}
         </tbody>
     </table>
+
+    {% if studios.haveToPaginate %}
+        {{ pagerfanta(studios) }}
+    {% endif %}
 {% endblock %}

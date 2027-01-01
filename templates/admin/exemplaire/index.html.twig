@@ -25,4 +25,8 @@
             {% endfor %}
         </tbody>
     </table>
+
+    {% if exemplaires.haveToPaginate %}
+        {{ pagerfanta(exemplaires) }}
+    {% endif %}
 {% endblock %}

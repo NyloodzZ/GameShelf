@@ -53,6 +53,10 @@ class Jeu
     #[Assert\NotNull(message: 'L’éditeur est obligatoire.')]
     private ?Editeur $editeur = null;
 
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $createdBy = null;
+
     /**
      * @var Collection<int, Studio>
      */
@@ -156,6 +160,18 @@ class Jeu
     public function setDureeVie(?int $dureeVie): static
     {
         $this->dureeVie = $dureeVie;
+
+        return $this;
+    }
+
+    public function getCreatedBy(): ?User
+    {
+        return $this->createdBy;
+    }
+
+    public function setCreatedBy(?User $createdBy): static
+    {
+        $this->createdBy = $createdBy;
 
         return $this;
     }

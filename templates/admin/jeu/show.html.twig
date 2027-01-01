@@ -24,6 +24,8 @@
             <dd class="col-sm-9">
                 <a href="{{ path('app_admin_editeur_show', {id: jeu.editeur.id}) }}">{{ jeu.editeur.nom }}</a>
             </dd>
+            <dt class="col-sm-3">Créé par</dt>
+            <dd class="col-sm-9">{{ jeu.createdBy.prenom }} {{ jeu.createdBy.nom }}</dd>
             <dt class="col-sm-3">Studios</dt>
             <dd class="col-sm-9">
                 {% for studio in jeu.studios %}
@@ -47,7 +49,7 @@
             {% endfor %}
         </ul>
 
-        {% if is_granted('ROLE_EDITION_JEU') %}<a class="btn btn-primary" href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>{% endif %}
+        {% if is_granted('ROLE_EDITION_JEU') or is_granted('jeu.is_creator', jeu) %}<a class="btn btn-primary" href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>{% endif %}
     {% endif %}
     <a class="btn btn-link" href="{{ path('app_admin_jeu_index') }}">Retour à la liste</a>
 {% endblock %}

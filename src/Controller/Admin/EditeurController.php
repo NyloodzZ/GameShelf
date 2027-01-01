@@ -47,6 +47,8 @@ final class EditeurController extends AbstractController
             throw $this->createNotFoundException('Éditeur introuvable');
         }
 
+        $this->denyAccessUnlessGranted($editeur === null ? 'ROLE_AJOUT_JEU' : 'ROLE_EDITION_JEU');
+
         $editeur ??= new Editeur();
 
         $form = $this->createForm(EditeurType::class, $editeur);

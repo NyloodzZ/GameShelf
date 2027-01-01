@@ -4,7 +4,7 @@
 
 {% block body %}
     <h1>Éditeurs</h1>
-    <a class="btn btn-primary mb-3" href="{{ path('app_admin_editeur_new') }}">Ajouter un éditeur</a>
+    {% if is_granted('ROLE_AJOUT_JEU') %}<a class="btn btn-primary mb-3" href="{{ path('app_admin_editeur_new') }}">Ajouter un éditeur</a>{% endif %}
 
     <table class="table table-striped">
         <thead>
@@ -14,7 +14,7 @@
             {% for editeur in editeurs %}
                 <tr>
                     <td><a href="{{ path('app_admin_editeur_show', {id: editeur.id}) }}">{{ editeur.nom }}</a></td>
-                    <td><a href="{{ path('app_admin_editeur_edit', {id: editeur.id}) }}">Modifier</a></td>
+                    <td>{% if is_granted('ROLE_EDITION_JEU') %}<a href="{{ path('app_admin_editeur_edit', {id: editeur.id}) }}">Modifier</a>{% endif %}</td>
                 </tr>
             {% else %}
                 <tr><td colspan="2">Aucun éditeur.</td></tr>

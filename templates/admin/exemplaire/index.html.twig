@@ -4,7 +4,7 @@
 
 {% block body %}
     <h1>Exemplaires</h1>
-    <a class="btn btn-primary mb-3" href="{{ path('app_admin_exemplaire_new') }}">Ajouter un exemplaire</a>
+    {% if is_granted('ROLE_AJOUT_JEU') %}<a class="btn btn-primary mb-3" href="{{ path('app_admin_exemplaire_new') }}">Ajouter un exemplaire</a>{% endif %}
 
     <table class="table table-striped">
         <thead>
@@ -18,7 +18,7 @@
                     <td>{{ exemplaire.statut.label }}</td>
                     <td>{{ exemplaire.prix|number_format(2, ',', ' ') }} €</td>
                     <td>{{ exemplaire.dateEntree|date('d/m/Y') }}</td>
-                    <td><a href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a></td>
+                    <td>{% if is_granted('ROLE_EDITION_JEU') %}<a href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a>{% endif %}</td>
                 </tr>
             {% else %}
                 <tr><td colspan="6">Aucun exemplaire.</td></tr>

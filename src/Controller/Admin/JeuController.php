@@ -47,6 +47,8 @@ final class JeuController extends AbstractController
             throw $this->createNotFoundException('Jeu introuvable');
         }
 
+        $this->denyAccessUnlessGranted($jeu === null ? 'ROLE_AJOUT_JEU' : 'ROLE_EDITION_JEU');
+
         $jeu ??= new Jeu();
 
         $form = $this->createForm(JeuType::class, $jeu);

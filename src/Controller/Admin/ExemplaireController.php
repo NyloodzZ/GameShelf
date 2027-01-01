@@ -47,6 +47,8 @@ final class ExemplaireController extends AbstractController
             throw $this->createNotFoundException('Exemplaire introuvable');
         }
 
+        $this->denyAccessUnlessGranted($exemplaire === null ? 'ROLE_AJOUT_JEU' : 'ROLE_EDITION_JEU');
+
         $exemplaire ??= new Exemplaire();
 
         $form = $this->createForm(ExemplaireType::class, $exemplaire);

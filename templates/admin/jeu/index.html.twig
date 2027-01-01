@@ -4,7 +4,7 @@
 
 {% block body %}
     <h1>Jeux</h1>
-    <a class="btn btn-primary mb-3" href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>
+    {% if is_granted('ROLE_AJOUT_JEU') %}<a class="btn btn-primary mb-3" href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>{% endif %}
 
     <table class="table table-striped">
         <thead>
@@ -17,7 +17,7 @@
                     <td>{{ jeu.plateforme }}</td>
                     <td>{{ jeu.editeur.nom }}</td>
                     <td>{{ jeu.dateSortie|date('d/m/Y') }}</td>
-                    <td><a href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a></td>
+                    <td>{% if is_granted('ROLE_EDITION_JEU') %}<a href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>{% endif %}</td>
                 </tr>
             {% else %}
                 <tr><td colspan="5">Aucun jeu.</td></tr>

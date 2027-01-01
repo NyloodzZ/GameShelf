@@ -4,7 +4,7 @@
 
 {% block body %}
     <h1>Studios</h1>
-    <a class="btn btn-primary mb-3" href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
+    {% if is_granted('ROLE_AJOUT_JEU') %}<a class="btn btn-primary mb-3" href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>{% endif %}
 
     <form class="row g-2 align-items-end mb-3" method="get" action="{{ path('app_admin_studio_index') }}">
         <div class="col-auto">
@@ -33,7 +33,7 @@
                     {# Sans ce test, le filtre date afficherait la date du jour pour une valeur vide #}
                     <td>{{ studio.dateFermeture ? studio.dateFermeture|date('d/m/Y') : '—' }}</td>
                     <td>{{ studio.pays ?? '—' }}</td>
-                    <td><a href="{{ path('app_admin_studio_edit', {id: studio.id}) }}">Modifier</a></td>
+                    <td>{% if is_granted('ROLE_EDITION_JEU') %}<a href="{{ path('app_admin_studio_edit', {id: studio.id}) }}">Modifier</a>{% endif %}</td>
                 </tr>
             {% else %}
                 <tr><td colspan="5">Aucun studio.</td></tr>

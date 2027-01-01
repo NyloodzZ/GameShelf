@@ -8,21 +8,21 @@
     <ul class="list-group">
         <li class="list-group-item d-flex justify-content-between">
             <a href="{{ path('app_admin_editeur_index') }}">Liste des éditeurs</a>
-            <a href="{{ path('app_admin_editeur_new') }}">Ajouter un éditeur</a>
+            {% if is_granted('ROLE_AJOUT_JEU') %}<a href="{{ path('app_admin_editeur_new') }}">Ajouter un éditeur</a>{% endif %}
         </li>
         <li class="list-group-item d-flex justify-content-between">
             <a href="{{ path('app_admin_studio_index') }}">Liste des studios</a>
-            <a href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
+            {% if is_granted('ROLE_AJOUT_JEU') %}<a href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>{% endif %}
         </li>
         <li class="list-group-item d-flex justify-content-between">
             <a href="{{ path('app_admin_jeu_index') }}">Liste des jeux</a>
-            <a href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>
+            {% if is_granted('ROLE_AJOUT_JEU') %}<a href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>{% endif %}
         </li>
         <li class="list-group-item d-flex justify-content-between">
             <a href="{{ path('app_admin_exemplaire_index') }}">Liste des exemplaires</a>
-            <a href="{{ path('app_admin_exemplaire_new') }}">Ajouter un exemplaire</a>
+            {% if is_granted('ROLE_AJOUT_JEU') %}<a href="{{ path('app_admin_exemplaire_new') }}">Ajouter un exemplaire</a>{% endif %}
         </li>
     </ul>
 
-    <a class="btn btn-outline-primary mt-3" href="{{ path('app_register') }}">Nouvel utilisateur</a>
+    {% if is_granted('ROLE_ADMIN') %}<a class="btn btn-outline-primary mt-3" href="{{ path('app_register') }}">Nouvel utilisateur</a>{% endif %}
 {% endblock %}

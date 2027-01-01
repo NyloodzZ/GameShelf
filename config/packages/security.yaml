@@ -11,6 +11,12 @@ security:
                 class: App\Entity\User
                 property: email
 
+    # Chaque rôle a tous les droits de ceux placés après lui
+    role_hierarchy:
+        ROLE_AJOUT_JEU: ROLE_USER
+        ROLE_EDITION_JEU: ROLE_AJOUT_JEU
+        ROLE_ADMIN: ROLE_EDITION_JEU
+
     firewalls:
         dev:
             # Ensure dev tools and static assets are always allowed
@@ -35,7 +41,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/admin, roles: ROLE_USER }
         # - { path: ^/profile, roles: ROLE_USER }
 
 when@test:

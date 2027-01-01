@@ -25,7 +25,7 @@
             <dd class="col-sm-9">{{ exemplaire.remarque ? exemplaire.remarque|nl2br : '—' }}</dd>
         </dl>
 
-        <a class="btn btn-primary" href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a>
+        {% if is_granted('ROLE_EDITION_JEU') %}<a class="btn btn-primary" href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a>{% endif %}
     {% endif %}
     <a class="btn btn-link" href="{{ path('app_admin_exemplaire_index') }}">Retour à la liste</a>
 {% endblock %}

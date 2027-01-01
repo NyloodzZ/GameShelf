@@ -53,6 +53,8 @@ final class StudioController extends AbstractController
             throw $this->createNotFoundException('Studio introuvable');
         }
 
+        $this->denyAccessUnlessGranted($studio === null ? 'ROLE_AJOUT_JEU' : 'ROLE_EDITION_JEU');
+
         $studio ??= new Studio();
 
         $form = $this->createForm(StudioType::class, $studio);

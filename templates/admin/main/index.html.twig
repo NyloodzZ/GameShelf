@@ -5,6 +5,10 @@
 {% block body %}
     <h1 class="mb-4">Administration</h1>
 
+    {% if app.user.lastConnectedAt %}
+        <p class="text-muted">Connexion en cours depuis le {{ app.user.lastConnectedAt|date('d/m/Y à H:i') }}</p>
+    {% endif %}
+
     <ul class="list-group">
         <li class="list-group-item d-flex justify-content-between">
             <a href="{{ path('app_admin_editeur_index') }}">Liste des éditeurs</a>

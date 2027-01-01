@@ -1,6 +1,9 @@
 twig:
     file_name_pattern: '*.twig'
     form_themes: ['bootstrap_5_layout.html.twig']
+    # PHP est réglé sur UTC : on affiche les heures à l'heure française
+    date:
+        timezone: 'Europe/Paris'
 
 when@test:
     twig:
